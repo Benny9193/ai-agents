@@ -1,0 +1,20 @@
+{
+  "name": "ai-agents-ts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Provider-agnostic single-agent + tools starter (TypeScript)",
+  "scripts": {
+    "build": "tsc",
+    "example": "tsx examples/basic.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "openai": "^4.67.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
