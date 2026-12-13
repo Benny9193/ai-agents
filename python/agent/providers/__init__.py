@@ -5,6 +5,9 @@ import os
 from .base import Provider, ProviderResponse, ToolCall
 
 
+from .mock import MockProvider
+
+
 def get_provider(name: str | None = None) -> Provider:
     name = (name or os.environ.get("LLM_PROVIDER", "anthropic")).lower()
     if name == "anthropic":
@@ -16,4 +19,5 @@ def get_provider(name: str | None = None) -> Provider:
     raise ValueError(f"Unknown provider: {name!r} (use 'anthropic' or 'openai')")
 
 
-__all__ = ["Provider", "ProviderResponse", "ToolCall", "get_provider"]
+__all__ = ["Provider", "ProviderResponse", "ToolCall", "get_provider", "MockProvider"]
+

@@ -30,7 +30,11 @@ export class AnthropicProvider implements Provider {
         toolCalls.push({ id: block.id, name: block.name, arguments: block.input as Record<string, unknown> });
       }
     }
-    return { text, toolCalls };
+    const usage = resp.usage && {
+      input_tokens: resp.usage.input_tokens,
+      output_tokens: resp.usage.output_tokens,
+    };
+    return { text, toolCalls, usage };
   }
 
   formatAssistantTurn(response: ProviderResponse): Message {
@@ -46,3 +50,4 @@ export class AnthropicProvider implements Provider {
     return { role: "user", content: [{ type: "tool_result", tool_use_id: call.id, content: result }] };
   }
 }
+

@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc",
     "example": "tsx examples/basic.ts",
+    "inspect:mock": "tsx examples/inspect-mock.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -18,3 +19,4 @@
     "typescript": "^5.6.0"
   }
 }
+
