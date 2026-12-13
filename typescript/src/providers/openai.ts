@@ -25,7 +25,11 @@ export class OpenAIProvider implements Provider {
       name: tc.function.name,
       arguments: JSON.parse(tc.function.arguments || "{}"),
     }));
-    return { text: msg.content ?? "", toolCalls };
+    const usage = resp.usage && {
+      input_tokens: resp.usage.prompt_tokens,
+      output_tokens: resp.usage.completion_tokens,
+    };
+    return { text: msg.content ?? "", toolCalls, usage };
   }
 
   formatAssistantTurn(response: ProviderResponse): Message {
@@ -44,3 +48,4 @@ export class OpenAIProvider implements Provider {
     return { role: "tool", tool_call_id: call.id, content: result };
   }
 }
+

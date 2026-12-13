@@ -1,0 +1,40 @@
+[
+  {
+    "name": "success",
+    "args": {
+      "expression": "1234 * 17"
+    },
+    "max_iterations": 8,
+    "reason": "final",
+    "answer": "20978",
+    "status": "ok"
+  },
+  {
+    "name": "invalid arguments",
+    "args": {},
+    "max_iterations": 8,
+    "reason": "final",
+    "answer": "Recovered",
+    "status": "error"
+  },
+  {
+    "name": "tool failure",
+    "args": {
+      "expression": "("
+    },
+    "max_iterations": 8,
+    "reason": "final",
+    "answer": "Recovered",
+    "status": "error"
+  },
+  {
+    "name": "iteration limit",
+    "args": {
+      "expression": "1 + 1"
+    },
+    "max_iterations": 1,
+    "reason": "max_iterations",
+    "answer": "Stopped: reached max iterations without a final answer.",
+    "status": "ok"
+  }
+]

@@ -24,7 +24,11 @@ class AnthropicProvider(Provider):
                 text_parts.append(block.text)
             elif block.type == "tool_use":
                 calls.append(ToolCall(id=block.id, name=block.name, arguments=dict(block.input)))
-        return ProviderResponse(text="".join(text_parts), tool_calls=calls)
+        usage = None if resp.usage is None else {
+            "input_tokens": resp.usage.input_tokens,
+            "output_tokens": resp.usage.output_tokens,
+        }
+        return ProviderResponse(text="".join(text_parts), tool_calls=calls, usage=usage)
 
     def format_assistant_turn(self, response: ProviderResponse) -> dict[str, Any]:
         content: list[dict[str, Any]] = []
@@ -42,3 +46,4 @@ class AnthropicProvider(Provider):
     def _tool_spec(tool: dict[str, Any]) -> dict[str, Any]:
         return {"name": tool["name"], "description": tool["description"],
                 "input_schema": tool["parameters"]}
+

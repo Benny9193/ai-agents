@@ -49,6 +49,26 @@ cp .env.example .env
 npm run example
 ```
 
+## Inspect a run offline
+
+Run the same four scenarios in Python and TypeScript: a successful tool call,
+invalid arguments, a tool failure, and an iteration-limit stop. The mock provider
+uses scripted replies and requires no API key.
+
+- Python: from `python/`, run `python -m examples.inspect_mock`.
+- TypeScript: from `typescript/`, run `npm install`, then `npm run inspect:mock`.
+
+Pass a fresh `RunInspector` to `agent.run(prompt, inspector=inspector)` in Python
+or `agent.run(prompt, inspector)` in TypeScript. Each trace records model and
+tool steps, timings, tool status, reported token counts, and the stop reason.
+Traces contain metadata only. Prompts, arguments, results, answer text, and
+exception messages stay out of the trace. Python exposes `inspector.to_json()`.
+In TypeScript, use `JSON.stringify(inspector, null, 2)`.
+
+Inject a `MockProvider` with a sequence of provider responses or exceptions to
+script your own runs. Each new agent run starts at the first response. An
+exhausted script raises an error with the step number.
+
 ## Adding a tool
 
 See [docs/adding-a-tool.md](docs/adding-a-tool.md).
@@ -60,3 +80,4 @@ Set `LLM_PROVIDER` to `anthropic` or `openai` in `.env`.
 ## License
 
 MIT
+

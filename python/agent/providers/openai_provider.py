@@ -23,7 +23,11 @@ class OpenAIProvider(Provider):
         for tc in msg.tool_calls or []:
             calls.append(ToolCall(id=tc.id, name=tc.function.name,
                                   arguments=json.loads(tc.function.arguments or "{}")))
-        return ProviderResponse(text=msg.content or "", tool_calls=calls)
+        usage = None if resp.usage is None else {
+            "input_tokens": resp.usage.prompt_tokens,
+            "output_tokens": resp.usage.completion_tokens,
+        }
+        return ProviderResponse(text=msg.content or "", tool_calls=calls, usage=usage)
 
     def format_assistant_turn(self, response: ProviderResponse) -> dict[str, Any]:
         turn: dict[str, Any] = {"role": "assistant", "content": response.text or None}
@@ -42,3 +46,4 @@ class OpenAIProvider(Provider):
         return {"type": "function",
                 "function": {"name": tool["name"], "description": tool["description"],
                              "parameters": tool["parameters"]}}
+
